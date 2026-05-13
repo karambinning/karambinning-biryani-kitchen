@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biryani Kitchen · Hyderabadi biryani, slow-cooked in Luton</title>
+<meta name="description" content="Hyderabadi biryani specialist on Upper George Street, Luton. Halal kitchen, no alcohol served. Delivery via Just Eat — buy two biryanis, get the cheapest free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B0F0A;
+    --ember:#8E3B22;
+    --saffron:#E8A33C;
+    --clay:#D08760;
+    --cream:#F4E5CC;
+    --paper:#F7EED9;
+    --rule:#3B221A;
+    --font-d:"DM Serif Display","Hoefler Text",Georgia,serif;
+    --font-b:"DM Sans","Helvetica Neue",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--font-b);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.5;
+    font-size:clamp(0.95rem,0.78rem + 0.55vw,1.07rem);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  /* paper-grain — kill the digital flatness */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:.06;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  h1,h2,h3,h4{font-family:var(--font-d);font-weight:400;line-height:.95;letter-spacing:-0.012em;text-wrap:balance}
+  p{text-wrap:pretty;hyphens:auto}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--ember);color:var(--cream)}
+
+  /* — nav — */
+  .nav{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.85rem clamp(1rem,4vw,3rem);
+    background:rgba(247,238,217,.92);
+    backdrop-filter:saturate(140%) blur(4px);
+    border-bottom:1px solid rgba(27,15,10,.08);
+    font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .nav__mark{font-family:var(--font-d);font-size:1.1rem;letter-spacing:0;text-transform:none}
+  .nav__mark em{font-style:italic;color:var(--ember)}
+  .nav__links{display:flex;gap:1.6rem;align-items:center}
+  .nav__links a{position:relative;padding:.2rem 0}
+  .nav__links a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
+    background:var(--ember);transform:scaleX(0);transform-origin:left;
+    transition:transform .35s cubic-bezier(.6,0,.2,1);
+  }
+  .nav__links a:hover::after{transform:scaleX(1)}
+  .nav__order{
+    background:var(--ink);color:var(--cream);
+    padding:.55rem 1.05rem;letter-spacing:.18em;
+    transition:background .3s ease;
+  }
+  .nav__order:hover{background:var(--ember)}
+  @media (max-width:760px){
+    .nav__links a:not(.nav__order){display:none}
+  }
+
+  /* — hero — */
+  .hero{
+    position:relative;
+    padding:clamp(2.4rem,7vw,5.5rem) clamp(1rem,4vw,3rem) 1.6rem;
+    overflow:hidden;
+  }
+  .hero__wash{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(80% 60% at 78% 18%, rgba(232,163,60,.32) 0%, transparent 60%),
+      radial-gradient(70% 60% at 12% 92%, rgba(142,59,34,.30) 0%, transparent 65%),
+      linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
+  }
+  /* grainy gradient orb behind title */
+  .hero__orb{
+    position:absolute;
+    width:min(72vmin,720px);height:min(72vmin,720px);
+    right:-12vmin;top:-18vmin;
+    border-radius:50%;
+    z-index:0;
+    background:radial-gradient(circle at 35% 35%, rgba(232,163,60,.55), rgba(142,59,34,.25) 55%, transparent 75%);
+    filter:blur(.6px);
+  }
+  .hero__inner{position:relative;z-index:2;max-width:1280px;margin:0 auto}
+  .hero__kicker{
+    display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;align-items:baseline;
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    margin-bottom:clamp(1.2rem,3vw,2.2rem);
+    color:var(--ember);font-weight:500;
+  }
+  .hero__kicker .dot{display:inline-block;width:5px;height:5px;background:currentColor;border-radius:50%;vertical-align:middle;margin:0 .5rem .15rem}
+  .hero__title{
+    font-size:clamp(3.1rem,12vw,9.5rem);
+    line-height:.86;
+    letter-spacing:-0.025em;
+    color:var(--ink);
+    margin-bottom:1.1rem;
+  }
+  .hero__title em{font-style:italic;color:var(--ember)}
+  .hero__sub{
+    font-family:var(--font-d);font-style:italic;font-weight:400;
+    font-size:clamp(1.15rem,2.2vw,1.85rem);
+    color:var(--rule);
+    max-width:34ch;margin-top:.8rem;
+    line-height:1.18;
+  }
+  .hero__row{
+    display:grid;grid-template-columns:1fr;gap:2.4rem;
+    margin-top:clamp(2rem,4.5vw,3.4rem);
+    align-items:end;
+  }
+  @media (min-width:840px){.hero__row{grid-template-columns:2fr 1fr;gap:3rem}}
+  .hero__copy{font-size:clamp(1rem,0.9rem + .35vw,1.18rem);max-width:54ch;color:var(--rule)}
+  .hero__copy strong{color:var(--ink);font-weight:700}
+  .hero__cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.95rem 1.4rem;border:1px solid transparent;
+    font-family:var(--font-b);font-weight:500;font-size:.85rem;
+    letter-spacing:.16em;text-transform:uppercase;
+    cursor:pointer;transition:all .3s ease;
+  }
+  .btn--fill{background:var(--ink);color:var(--cream)}
+  .btn--fill:hover{background:var(--ember)}
+  .btn--ghost{border-color:var(--ink);color:var(--ink)}
+  .btn--ghost:hover{background:var(--ink);color:var(--cream)}
+  .btn .arrow{display:inline-block;transition:transform .3s ease}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  .hero__plate{
+    border:1px solid rgba(27,15,10,.18);
+    padding:1.6rem 1.5rem;
+    background:rgba(247,238,217,.55);
+    backdrop-filter:blur(2px);
+  }
+  .hero__plate small{
+    font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);font-weight:700;
+  }
+  .hero__plate h3{font-family:var(--font-d);font-size:1.8rem;margin:.4rem 0 .7rem;letter-spacing:-0.01em}
+  .hero__plate p{font-size:.94rem;color:var(--rule)}
+
+  /* — marquee — */
+  .marquee{
+    overflow:hidden;
+    background:var(--ink);color:var(--cream);
+    --speed:38s;
+    border-top:1px solid var(--ember);
+    border-bottom:1px solid var(--ember);
+  }
+  .marquee__track{
+    display:inline-flex;gap:3rem;
+    padding:.95rem 0;
+    white-space:nowrap;
+    animation:scroll var(--speed) linear infinite;
+    font-family:var(--font-d);
+    font-size:clamp(1.25rem,2.4vw,1.9rem);
+    letter-spacing:.005em;
+  }
+  .marquee__track span{display:inline-flex;align-items:center;gap:3rem}
+  .marquee__track span::after{
+    content:"✦";color:var(--saffron);font-size:.6em;
+    transform:translateY(-.1em);
+  }
+  .marquee__track i{font-style:italic;color:var(--saffron)}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){
+    .marquee__track{animation:none}
+  }
+
+  /* — section frame — */
+  section{position:relative;z-index:2}
+  .section{padding:clamp(3.5rem,8vw,6.5rem) clamp(1rem,4vw,3rem)}
+  .section__wrap{max-width:1180px;margin:0 auto}
+  .section__head{
+    display:grid;grid-template-columns:1fr;gap:1rem;
+    margin-bottom:clamp(2rem,4vw,3.5rem);
+    align-items:end;
+  }
+  @media (min-width:780px){.section__head{grid-template-columns:auto 1fr;gap:2.4rem}}
+  .section__num{
+    font-family:var(--font-d);font-style:italic;color:var(--ember);
+    font-size:1.05rem;letter-spacing:.04em;
+  }
+  .section__title{
+    font-size:clamp(2.2rem,5.5vw,4rem);
+    line-height:.92;letter-spacing:-0.02em;
+  }
+  .section__title em{font-style:italic;color:var(--ember)}
+  .section__lede{
+    font-family:var(--font-d);font-style:italic;font-size:clamp(1.05rem,1.6vw,1.35rem);
+    color:var(--rule);max-width:46ch;line-height:1.3;
+  }
+
+  /* — story strip — */
+  .story{background:var(--cream)}
+  .story__grid{display:grid;grid-template-columns:1fr;gap:2rem}
+  @media (min-width:820px){.story__grid{grid-template-columns:1.2fr .8fr;gap:4rem}}
+  .story__body p{margin-bottom:1rem;font-size:clamp(1rem,0.95rem + .2vw,1.15rem);color:var(--rule)}
+  .story__body p:first-child::first-letter{
+    font-family:var(--font-d);float:left;font-size:4.2rem;line-height:.85;
+    padding:.3rem .6rem 0 0;color:var(--ember);
+  }
+  .story__facts{border-left:1px solid rgba(27,15,10,.2);padding-left:1.4rem}
+  .story__facts dt{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ember);font-weight:700;margin-top:1.3rem;
+  }
+  .story__facts dt:first-child{margin-top:0}
+  .story__facts dd{font-family:var(--font-d);font-size:1.2rem;margin-top:.25rem;line-height:1.18}
+  .story__facts dd em{font-style:italic;color:var(--ember)}
+
+  /* — menu (editorial broadsheet) — */
+  .menu{background:var(--paper)}
+  .menu__intro{
+    display:flex;align-items:baseline;justify-content:space-between;
+    flex-wrap:wrap;gap:1rem;
+    padding-bottom:1.2rem;
+    border-bottom:1px solid rgba(27,15,10,.25);
+    margin-bottom:2.4rem;
+  }
+  .menu__intro p{font-family:var(--font-d);font-style:italic;color:var(--rule);font-size:1.05rem}
+  .menu__intro small{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);font-weight:700}
+
+  .menu__group{margin-bottom:clamp(2rem,4vw,3rem)}
+  .menu__group-head{
+    display:flex;align-items:baseline;gap:1.2rem;
+    margin-bottom:1.2rem;
+  }
+  .menu__group-head h3{font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-0.01em}
+  .menu__group-head h3 em{font-style:italic;color:var(--ember)}
+  .menu__group-head .count{
+    font-family:var(--font-d);font-style:italic;font-size:1rem;color:var(--rule)
+  }
+
+  .menu__list{list-style:none}
+  .menu__item{
+    display:flex;align-items:baseline;gap:1rem;
+    padding:.85rem 0;
+    border-bottom:1px dotted rgba(27,15,10,.2);
+    font-size:clamp(.98rem,0.92rem + .25vw,1.18rem);
+  }
+  .menu__item .name{font-family:var(--font-d);letter-spacing:0;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu__item .dots{
+    flex:1;
+    border-bottom:1px dotted rgba(27,15,10,.45);
+    transform:translateY(-.35em);
+    margin:0 .6rem;
+    min-width:1.5rem;
+  }
+  .menu__item .price{
+    font-family:var(--font-d);font-feature-settings:"tnum" 1;
+    color:var(--ember);
+    white-space:nowrap;font-size:1em;
+  }
+  .menu__item .price.gone{color:rgba(27,15,10,.4);text-decoration:line-through;font-style:italic}
+  .menu__item .tag{
+    display:inline-block;
+    font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+    background:var(--saffron);color:var(--ink);
+    padding:.15rem .45rem;margin-left:.6rem;font-family:var(--font-b);font-weight:700;
+    transform:translateY(-2px);
+  }
+  .menu__note{
+    margin-top:1.4rem;
+    font-family:var(--font-d);font-style:italic;font-size:1rem;color:var(--rule);
+    border-top:1px solid rgba(27,15,10,.15);padding-top:1rem;
+  }
+
+  /* — ember slab — */
+  .ember-slab{
+    background:var(--ember);color:var(--cream);
+    position:relative;overflow:hidden;
+  }
+  .ember-slab::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 50% at 90% 10%, rgba(232,163,60,.4) 0%, transparent 60%),
+      radial-gradient(50% 50% at 8% 95%, rgba(0,0,0,.25) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .ember-slab__grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1fr;gap:2.4rem;align-items:center;
+  }
+  @media (min-width:840px){.ember-slab__grid{grid-template-columns:1fr 1fr;gap:4rem}}
+  .ember-slab h2{
+    font-size:clamp(2.4rem,6vw,4.6rem);line-height:.92;letter-spacing:-0.02em;
+    color:var(--cream);
+  }
+  .ember-slab h2 em{color:var(--saffron);font-style:italic}
+  .ember-slab p{font-size:clamp(1rem,.95rem + .25vw,1.2rem);color:rgba(244,229,204,.92);max-width:46ch}
+  .ember-slab .btn--fill{background:var(--saffron);color:var(--ink)}
+  .ember-slab .btn--fill:hover{background:var(--cream)}
+  .ember-slab .btn--ghost{border-color:var(--cream);color:var(--cream)}
+  .ember-slab .btn--ghost:hover{background:var(--cream);color:var(--ember)}
+
+  .ember-slab__detail{
+    border-left:1px solid rgba(244,229,204,.35);
+    padding-left:1.6rem;
+  }
+  .ember-slab__detail dt{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--saffron);font-weight:700;margin-top:1.4rem;
+  }
+  .ember-slab__detail dt:first-child{margin-top:0}
+  .ember-slab__detail dd{font-family:var(--font-d);font-size:1.45rem;line-height:1.2;margin-top:.25rem;color:var(--cream)}
+
+  /* — find us — */
+  .find{background:var(--cream)}
+  .find__grid{display:grid;grid-template-columns:1fr;gap:2rem}
+  @media (min-width:820px){.find__grid{grid-template-columns:1fr 1fr;gap:3.5rem}}
+  .find__card{
+    border:1px solid rgba(27,15,10,.15);
+    padding:1.8rem 1.6rem;
+    background:rgba(247,238,217,.55);
+  }
+  .find__card h3{font-size:1.7rem;margin-bottom:.9rem}
+  .find__card h3 em{font-style:italic;color:var(--ember)}
+  .find__card p, .find__card a{font-size:1.02rem;color:var(--rule);line-height:1.5;display:block}
+  .find__card a{
+    color:var(--ember);font-family:var(--font-d);font-size:1.15rem;margin-top:.8rem;
+    border-bottom:1px solid transparent;padding-bottom:1px;transition:border-color .3s;
+  }
+  .find__card a:hover{border-color:var(--ember)}
+  .find__addr{font-family:var(--font-d);font-size:1.4rem;line-height:1.25;color:var(--ink);margin-top:.5rem}
+
+  /* — footer — */
+  footer{
+    background:var(--ink);color:var(--cream);
+    padding:clamp(2.4rem,5vw,4rem) clamp(1rem,4vw,3rem) 1.5rem;
+  }
+  .foot__wrap{max-width:1180px;margin:0 auto}
+  .foot__row{
+    display:grid;grid-template-columns:1fr;gap:2rem;
+    border-bottom:1px solid rgba(244,229,204,.18);
+    padding-bottom:2rem;
+  }
+  @media (min-width:760px){.foot__row{grid-template-columns:1.4fr 1fr 1fr}}
+  .foot__mark{font-family:var(--font-d);font-size:clamp(2rem,4.5vw,3.2rem);line-height:.95;letter-spacing:-0.02em}
+  .foot__mark em{font-style:italic;color:var(--saffron)}
+  .foot__caption{font-family:var(--font-d);font-style:italic;color:rgba(244,229,204,.7);margin-top:.6rem;font-size:1.05rem}
+  .foot dt{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--saffron);font-weight:700;margin-bottom:.6rem}
+  .foot dd a, .foot dd{display:block;color:var(--cream);margin-bottom:.3rem;font-size:.98rem}
+  .foot dd a{transition:color .3s}
+  .foot dd a:hover{color:var(--saffron)}
+  .foot__base{
+    margin-top:1.5rem;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+    font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,229,204,.55);
+  }
+
+  /* — scroll-driven reveal (where supported) — */
+  @supports (animation-timeline: view()) {
+    .reveal{
+      animation: rise both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    @keyframes rise{
+      from{opacity:0;transform:translateY(2rem)}
+      to{opacity:1;transform:translateY(0)}
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="nav__mark">Biryani <em>Kitchen</em></a>
+  <nav class="nav__links">
+    <a href="#story">Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#find">Find us</a>
+    <a class="nav__order" href="https://www.just-eat.co.uk/restaurants-biryani-kitchen-luton/menu" target="_blank" rel="noopener">Order</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero__wash"></div>
+    <div class="hero__orb"></div>
+    <div class="hero__inner">
+      <div class="hero__kicker">
+        <span>Luton · LU1</span>
+        <span class="dot"></span>
+        <span>Hyderabadi specialist</span>
+        <span class="dot"></span>
+        <span>Halal kitchen</span>
+        <span class="dot"></span>
+        <span>No alcohol served</span>
+      </div>
+      <h1 class="hero__title">Biryani<br>Kitchen<em>.</em></h1>
+      <p class="hero__sub">Hyderabadi biryani,<br>slow-cooked on Upper George Street.</p>
+
+      <div class="hero__row">
+        <div class="hero__copy">
+          <p>A small kitchen with a long memory. We cook the kind of <strong>dum biryani</strong> our families served back home — basmati layered with saffron, sealed under steam, opened at the table. Alongside, the dishes that round a Hyderabadi meal: kebabs from the tandoor, Chicken 65 from the bazaar, mango lassi from the fridge.</p>
+          <div class="hero__cta">
+            <a class="btn btn--fill" href="https://www.just-eat.co.uk/restaurants-biryani-kitchen-luton/menu" target="_blank" rel="noopener">Order on Just Eat <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="#menu">See the menu</a>
+          </div>
+        </div>
+        <aside class="hero__plate">
+          <small>This week</small>
+          <h3>Buy two biryanis,<br>get the cheapest free.</h3>
+          <p>Running on Just Eat. Mix and match between Chicken Biryani and Plain Rice Biryani — promotion applied at checkout.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Hyderabadi <i>dum</i> biryani</span>
+      <span>Halal kitchen</span>
+      <span>No alcohol served</span>
+      <span>Two-for-one biryanis on Just Eat</span>
+      <span>Upper George Street, Luton</span>
+      <span>Hyderabadi <i>dum</i> biryani</span>
+      <span>Halal kitchen</span>
+      <span>No alcohol served</span>
+      <span>Two-for-one biryanis on Just Eat</span>
+      <span>Upper George Street, Luton</span>
+    </div>
+  </div>
+
+  <section class="section story" id="story">
+    <div class="section__wrap">
+      <div class="section__head reveal">
+        <span class="section__num">№ 01 · The kitchen</span>
+        <div>
+          <h2 class="section__title">A little of <em>Hyderabad</em><br>in the centre of Luton.</h2>
+        </div>
+      </div>
+      <div class="story__grid">
+        <div class="story__body reveal">
+          <p>Hyderabadi biryani is not a curry-house side. It's the centrepiece — rice and meat cooked together under a sealed lid, the steam doing the work, the spices folding inward. That technique, <em>dum pukht</em>, is what the city is known for. It is what we cook.</p>
+          <p>The menu around it stays close to home. Tandoor starters — tikka, tangdi kebab, the little fried bites Hyderabad calls Chicken 65. Mains that lean Punjabi-meets-Andhra: kadai paneer, sarson ka saag, butter chicken, keema. Breads off the stone. Lassi in a tall glass.</p>
+          <p>The kitchen is halal. We don't serve alcohol. We do mind our biryani.</p>
+        </div>
+        <dl class="story__facts reveal">
+          <dt>Discipline</dt>
+          <dd><em>Dum pukht</em> — sealed steam-cooked biryani, in the Hyderabadi tradition.</dd>
+          <dt>Kitchen</dt>
+          <dd>Halal · no alcohol on the premises</dd>
+          <dt>This week</dt>
+          <dd>Buy two biryanis, get the cheapest free — on Just Eat.</dd>
+          <dt>Format</dt>
+          <dd>Delivery &amp; collection · order via Just Eat</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu" id="menu">
+    <div class="section__wrap">
+      <div class="section__head reveal">
+        <span class="section__num">№ 02 · The menu</span>
+        <div>
+          <h2 class="section__title">Read it like a <em>broadsheet</em>.</h2>
+          <p class="section__lede">Prices are current on our Just Eat listing. Things sell out — when they do, the line is marked. The full menu, with photographs, lives there.</p>
+        </div>
+      </div>
+
+      <div class="menu__intro reveal">
+        <p>"The biryani was spot on, authentic Hyderabadi flavours right here in town."</p>
+        <small>Customer note · Google</small>
+      </div>
+
+      <div class="menu__group reveal">
+        <div class="menu__group-head">
+          <h3><em>Biryanis.</em></h3>
+          <span class="count">Four · two-for-one promo running</span>
+        </div>
+        <ul class="menu__list">
+          <li class="menu__item"><span class="name">Chicken Biryani</span><span class="dots"></span><span class="price">£12.00<span class="tag">BOGO</span></span></li>
+          <li class="menu__item"><span class="name">Plain Rice Biryani</span><span class="dots"></span><span class="price">£4.99<span class="tag">BOGO</span></span></li>
+          <li class="menu__item"><span class="name">Lamb Biryani</span><span class="dots"></span><span class="price gone">Off menu</span></li>
+          <li class="menu__item"><span class="name">Veg Dum Biryani</span><span class="dots"></span><span class="price gone">Off menu</span></li>
+        </ul>
+      </div>
+
+      <div class="menu__group reveal">
+        <div class="menu__group-head">
+          <h3><em>Starters &amp; small plates.</em></h3>
+          <span class="count">Eleven · tandoor &amp; fryer</span>
+        </div>
+        <ul class="menu__list">
+          <li class="menu__item"><span class="name">Quarter Tandoori Chicken</span><span class="dots"></span><span class="price">£3.00</span></li>
+          <li class="menu__item"><span class="name">Malai Tikka (3 pcs)</span><span class="dots"></span><span class="price">£3.00</span></li>
+          <li class="menu__item"><span class="name">Veg Samosa (2 pcs)</span><span class="dots"></span><span class="price">£3.00</span></li>
+          <li class="menu__item"><span class="name">Meat Samosa (2 pcs)</span><span class="dots"></span><span class="price">£3.00</span></li>
+          <li class="menu__item"><span class="name">Tangdi Kebab (2 pcs)</span><span class="dots"></span><span class="price">£3.99</span></li>
+          <li class="menu__item"><span class="name">Chicken Lollypop (5 pcs)</span><span class="dots"></span><span class="price">£7.99</span></li>
+          <li class="menu__item"><span class="name">Chicken Tikka (8 pcs)</span><span class="dots"></span><span class="price">£8.49</span></li>
+          <li class="menu__item"><span class="name">Chicken 65</span><span class="dots"></span><span class="price">£8.49</span></li>
+          <li class="menu__item"><span class="name">Seekh Kebab (2 pcs)</span><span class="dots"></span><span class="price gone">Off menu</span></li>
+          <li class="menu__item"><span class="name">Chapli Kebab (1 pc)</span><span class="dots"></span><span class="price gone">Off menu</span></li>
+          <li class="menu__item"><span class="name">Fried Fish</span><span class="dots"></span><span class="price gone">Off menu</span></li>
+        </ul>
+      </div>
+
+      <div class="menu__group reveal">
+        <div class="menu__group-head">
+          <h3><em>Non-veg mains.</em></h3>
+          <span class="count">Curries · bone &amp; boneless</span>
+        </div>
+        <ul class="menu__list">
+          <li class="menu__item"><span class="name">Chicken Kadai Curry (with bone)</span><span class="dots"></span><span class="price">£7.99</span></li>
+          <li class="menu__item"><span class="name">Boneless Chicken Curry</span><span class="dots"></span><span class="price">£8.49</span></li>
+          <li class="menu__item"><span class="name">Keema Curry</span><span class="dots"></span><span class="price">£8.49</span></li>
+          <li class="menu__item"><span class="name">Spring Lamb Curry (with bone)</span><span class="dots"></span><span class="price">£8.49</span></li>
+          <li class="menu__item"><span class="name">Butter Chicken</span><span class="dots"></span><span class="price">£8.99</span></li>
+          <li class="menu__item"><span class="name">Lamb Nahari</span><span class="dots"></span><span class="price gone">Off menu</span></li>
+          <li class="menu__item"><span class="name">Lamb Paya</span><span class="dots"></span><span class="price gone">Off menu</span></li>
+          <li class="menu__item"><span class="name">Lamb Haleem</span><span class="dots"></span><span class="price gone">Off menu</span></li>
+        </ul>
+      </div>
+
+      <div class="menu__group reveal">
+        <div class="menu__group-head">
+          <h3><em>Veg mains.</em></h3>
+          <span class="count">Six · daal, saag, paneer</span>
+        </div>
+        <ul class="menu__list">
+          <li class="menu__item"><span class="name">Tadka Daal</span><span class="dots"></span><span class="price">£6.49</span></li>
+          <li class="menu__item"><span class="name">Chana Masala</span><span class="dots"></span><span class="price">£6.99</span></li>
+          <li class="menu__item"><span class="name">Okra</span><span class="dots"></span><span class="price">£7.49</span></li>
+          <li class="menu__item"><span class="name">Sarson Ka Saag</span><span class="dots"></span><span class="price">£7.49</span></li>
+          <li class="menu__item"><span class="name">Saag Aloo</span><span class="dots"></span><span class="price">£7.99</span></li>
+          <li class="menu__item"><span class="name">Kadai Paneer</span><span class="dots"></span><span class="price">£7.99</span></li>
+        </ul>
+      </div>
+
+      <div class="menu__group reveal">
+        <div class="menu__group-head">
+          <h3><em>Breads &amp; wraps.</em></h3>
+          <span class="count">Off the stone</span>
+        </div>
+        <ul class="menu__list">
+          <li class="menu__item"><span class="name">Plain Naan</span><span class="dots"></span><span class="price">£1.50</span></li>
+          <li class="menu__item"><span class="name">Chapati</span><span class="dots"></span><span class="price">£1.50</span></li>
+          <li class="menu__item"><span class="name">Garlic Naan</span><span class="dots"></span><span class="price">£3.49</span></li>
+          <li class="menu__item"><span class="name">Plain Paratha</span><span class="dots"></span><span class="price">£3.49</span></li>
+          <li class="menu__item"><span class="name">Chicken Tikka Roll</span><span class="dots"></span><span class="price">£6.49</span></li>
+        </ul>
+      </div>
+
+      <div class="menu__group reveal">
+        <div class="menu__group-head">
+          <h3><em>To drink.</em></h3>
+          <span class="count">Lassi · soft drinks · no alcohol</span>
+        </div>
+        <ul class="menu__list">
+          <li class="menu__item"><span class="name">Lassi (350 ml)</span><span class="dots"></span><span class="price">£3.50</span></li>
+          <li class="menu__item"><span class="name">Mango Lassi</span><span class="dots"></span><span class="price">£3.99</span></li>
+          <li class="menu__item"><span class="name">Water (500 ml)</span><span class="dots"></span><span class="price">£0.99</span></li>
+          <li class="menu__item"><span class="name">Pepsi · Mirinda · Tango · Fanta · Coke Zero (330 ml)</span><span class="dots"></span><span class="price">from £1.00</span></li>
+        </ul>
+      </div>
+
+      <p class="menu__note">Prices and availability follow our Just Eat listing — promotions like the buy-one-get-one on biryanis apply at their checkout, not here. If something is showing "off menu" today, it usually returns within a week.</p>
+    </div>
+  </section>
+
+  <section class="section ember-slab" id="order">
+    <div class="section__wrap">
+      <div class="ember-slab__grid">
+        <div class="reveal">
+          <span class="section__num" style="color:var(--saffron)">№ 03 · Order</span>
+          <h2 style="margin-top:.8rem">Two biryanis,<br>one of them <em>free</em>.</h2>
+          <p style="margin-top:1.2rem">The promotion runs on our Just Eat listing. Mix and match — Chicken Biryani at £12, Plain Rice Biryani at £4.99 — and the cheaper of the two comes off at the till. Delivery across Luton, collection from Upper George Street.</p>
+          <div class="hero__cta">
+            <a class="btn btn--fill" href="https://www.just-eat.co.uk/restaurants-biryani-kitchen-luton/menu" target="_blank" rel="noopener">Order on Just Eat <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="#find">Find the shop</a>
+          </div>
+        </div>
+        <dl class="ember-slab__detail reveal">
+          <dt>Signature</dt>
+          <dd><em>Chicken</em> Dum Biryani — £12</dd>
+          <dt>Promotion</dt>
+          <dd>Buy two biryanis,<br>cheapest free.</dd>
+          <dt>Format</dt>
+          <dd>Delivery &amp; collection via Just Eat</dd>
+          <dt>Min. order</dt>
+          <dd>No minimum</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section find" id="find">
+    <div class="section__wrap">
+      <div class="section__head reveal">
+        <span class="section__num">№ 04 · Find us</span>
+        <div>
+          <h2 class="section__title">Upper George Street, <em>Luton</em>.</h2>
+          <p class="section__lede">A short walk from the town centre. Halal kitchen, no alcohol served on the premises.</p>
+        </div>
+      </div>
+      <div class="find__grid">
+        <div class="find__card reveal">
+          <h3>The <em>shop</em></h3>
+          <p class="find__addr">Biryani Kitchen<br>Upper George Street<br>Luton</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Biryani+Kitchen+Upper+George+Street+Luton" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
+        <div class="find__card reveal">
+          <h3><em>Order</em> &amp; follow</h3>
+          <p>Delivery and collection through our Just Eat listing. Day-to-day specials, new dishes and what's back on the menu, posted to our Instagram and Facebook.</p>
+          <a href="https://www.just-eat.co.uk/restaurants-biryani-kitchen-luton/menu" target="_blank" rel="noopener">Order on Just Eat →</a>
+          <a href="https://www.instagram.com/biryani_kitchen_luton/" target="_blank" rel="noopener">@biryani_kitchen_luton →</a>
+          <a href="https://www.facebook.com/61572896130625/" target="_blank" rel="noopener">Find us on Facebook →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot__wrap">
+    <div class="foot__row foot">
+      <div>
+        <div class="foot__mark">Biryani <em>Kitchen.</em></div>
+        <p class="foot__caption">Hyderabadi biryani, slow-cooked in Luton.</p>
+      </div>
+      <dl>
+        <dt>Where</dt>
+        <dd>Upper George Street</dd>
+        <dd>Luton</dd>
+        <dt style="margin-top:1.2rem">Kitchen</dt>
+        <dd>Halal · No alcohol</dd>
+      </dl>
+      <dl>
+        <dt>Order</dt>
+        <dd><a href="https://www.just-eat.co.uk/restaurants-biryani-kitchen-luton/menu" target="_blank" rel="noopener">Just Eat — delivery &amp; collection</a></dd>
+        <dt style="margin-top:1.2rem">Follow</dt>
+        <dd><a href="https://www.instagram.com/biryani_kitchen_luton/" target="_blank" rel="noopener">Instagram</a></dd>
+        <dd><a href="https://www.facebook.com/61572896130625/" target="_blank" rel="noopener">Facebook</a></dd>
+      </dl>
+    </div>
+    <div class="foot__base">
+      <span>© Biryani Kitchen, Luton</span>
+      <span>Site by Binning.AI</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
